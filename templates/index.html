@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Расчет цветовых индексов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="upload-screen" id="uploadScreen">
+        <div class="intro">
+          <h1>Расчет цветовых индексов</h1>
+          <p>
+            Загрузите изображение или ZIP-архив с изображениями, чтобы
+            рассчитать индексы красноты красного салата
+          </p>
+        </div>
+
+        <button class="upload-box" id="initialDropzone" type="button">
+          <span>Выбрать изображения</span>
+        </button>
+        <div class="drop-hint">или перетащите изображение сюда</div>
+      </section>
+
+      <section class="results-screen is-hidden" id="resultsScreen">
+        <div class="viewer-column">
+          <div class="filename" id="filename"></div>
+
+          <div class="viewer-row">
+            <button class="arrow-button is-invisible" id="prevButton" type="button" aria-label="Предыдущее изображение">
+              &lt;
+            </button>
+
+            <div class="image-frame" id="imageFrame">
+              <img id="mainImage" alt="Загруженное изображение" draggable="false" />
+              <button class="remove-button" id="removeButton" type="button" aria-label="Исключить изображение">
+                &times;
+              </button>
+            </div>
+
+            <button class="arrow-button is-invisible" id="nextButton" type="button" aria-label="Следующее изображение">
+              &gt;
+            </button>
+          </div>
+
+          <div class="actions">
+            <button class="text-button" id="csvButton" type="button">CSV</button>
+            <button class="text-button" id="maskButton" type="button">Маска</button>
+            <button class="text-button" id="addButton" type="button">Добавить еще</button>
+            <button class="text-button is-hidden" id="allCsvButton" type="button">Общий CSV</button>
+          </div>
+        </div>
+
+        <div class="metrics-panel">
+          <div class="metric metric-main">
+            <div class="metric-label">Chroma</div>
+            <div class="metric-value" id="chromaValue"></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">CIRG</div>
+            <div class="metric-value" id="cirgValue"></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">b*</div>
+            <div class="metric-value" id="bValue"></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <input
+        class="file-input"
+        id="fileInput"
+        type="file"
+        accept=".png,.jpg,.jpeg,.zip,image/png,image/jpeg,application/zip"
+        multiple
+      />
+    </main>
+
+    <script>
+      window.INDEX_ORDER = {{ index_order | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
