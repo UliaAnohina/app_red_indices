@@ -6,14 +6,21 @@ import numpy as np
 from processing import (
     ProcessedImage,
     calculate_indices,
+    is_supported_image,
     remove_small_foreground_objects,
 )
-
 
 EPS = 1e-10
 
 
 class ProcessingTest(unittest.TestCase):
+
+    def test_only_png_is_supported_as_image_input(self):
+        self.assertTrue(is_supported_image("salad.png"))
+        self.assertTrue(is_supported_image("nested/SALAD.PNG"))
+        self.assertFalse(is_supported_image("salad.jpg"))
+        self.assertFalse(is_supported_image("salad.jpeg"))
+
     def test_calculate_indices_matches_colab_formulas(self):
         img = np.array(
             [
@@ -68,7 +75,6 @@ class ProcessingTest(unittest.TestCase):
         self.assertEqual(
             payload["primary"], {"chroma": 11.0, "cirg": 21.0, "b": 31.0}
         )
-
 
 def colab_reference_indices(img, mask):
     lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)

@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 
 
-SUPPORTED_IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg"}
+SUPPORTED_IMAGE_EXTENSIONS = {".png"}
 INDEX_ORDER = [
     "a",
     "b",

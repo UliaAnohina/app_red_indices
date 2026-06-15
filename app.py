@@ -46,7 +46,7 @@ def analyze():
             continue
 
         if not is_supported_image(filename):
-            errors.append(f"{filename}: поддерживаются только PNG, JPG, JPEG или ZIP")
+            errors.append(f"{filename}: поддерживаются только PNG или ZIP")
             continue
 
         process_single_image(data, filename, images, errors)
@@ -72,7 +72,7 @@ def process_zip(data: bytes, zip_name: str) -> tuple[list[dict], list[str]]:
             ]
 
             if not image_members:
-                errors.append(f"{zip_name}: в архиве не найдено PNG/JPG/JPEG")
+                errors.append(f"{zip_name}: в архиве ничего не найдено")
 
             for member in image_members:
                 inner_name = clean_zip_member_name(member.filename)
