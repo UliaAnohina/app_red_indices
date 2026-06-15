@@ -15,7 +15,8 @@
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate # для mac os
+.\.venv\Scripts\Activate.ps1 # для windows
 pip install -r requirements.txt
 python3 app.py
 ```
